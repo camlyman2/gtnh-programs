@@ -1,0 +1,46 @@
+-- Lyra topic pack: GregTech basics
+-- Import it in the Shared Memory tab with:  import /home/lyra_gtnh_pack.txt
+-- (or from a raw URL if the server has an internet card:  import https://...)
+--
+-- Line types:
+--   fact: thing = what it is            -> "what is X?"
+--   reply: what someone says = reply    -> exact phrase, use | for variety
+--   pattern: words with * => reply {1}  -> flexible match, ~word = keyword
+--   [topic] pattern => reply            -> follow-up, used right after a reply ending in @topic
+--   &name = reply | reply               -> reusable reply group, use as => &name
+--   joke: ...   funfact: ...
+--   question: key = What's your ...?    -> personal; the answer is saved to each player
+--   talk: question => reaction          -> just conversation, nothing saved
+
+fact: EU = GregTech's energy unit, short for Energy Units
+fact: LV = Low Voltage, the first electric tier (32 EU/t)
+fact: MV = Medium Voltage (128 EU/t)
+fact: HV = High Voltage (512 EU/t)
+fact: EV = Extreme Voltage (2,048 EU/t)
+fact: IV = Insane Voltage (8,192 EU/t)
+fact: LuV = Ludicrous Voltage (32,768 EU/t)
+fact: ZPM = the tier after LuV (131,072 EU/t), named after the Zero Point Module
+fact: UV = Ultimate Voltage (524,288 EU/t)
+fact: LSC = the Lapotronic Supercapacitor, a giant multiblock battery
+fact: EBF = the Electric Blast Furnace, the multiblock that smelts high-temperature metals
+fact: AE2 = Applied Energistics 2, the storage and autocrafting mod
+fact: OpenComputers = the mod that lets you program computers in Lua. I run on it!
+
+reply: o7 = o7 | Salute!
+reply: gg = Good game! | GG!
+
+pattern: i just started gtnh ; i am new to gtnh ; i am new to gregtech => Welcome! Get your steam setup going and aim for bronze. What are you working on first? @newplayer
+pattern: [newplayer] * => {1}, nice. Take it one quest at a time. The quest book is your friend.
+pattern: what tier comes after * => Check the facts I know: ask me "what is LV", "what is MV" and so on, all the way up.
+pattern: ~cleanroom => Cleanrooms! Fiddly to build, but your circuits will thank you.
+pattern: ~fusion ~reactor => Fusion is a huge milestone. How's yours running?
+
+joke: Why did the GregTech player bring a ladder? To reach the next tier.
+funfact: GregTech voltage tiers each multiply the previous one by 4.
+
+question: gtnh goal = What's the next big goal for your base?
+question: favorite multiblock = What's your favorite multiblock to build?
+
+talk: Which tier was the hardest for you so far? => {1}? That one humbles everyone. | Respect for getting through {1}.
+talk: What's your best tip for a new GregTech player? => Great tip. I'll pass that along to new players.
+talk: What's the most expensive mistake you've made in GTNH? => Oof. Every veteran has a story like that.
